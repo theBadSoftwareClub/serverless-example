@@ -16,19 +16,23 @@ Parameters:
     Type: String
     Default: "16199f7e-0c14-47a7-b348-2e294738b3ba"
 
+  AwsDefaultRegion:
+    Type: String
+    Default: "us-west-2"
+
   RootHostedZone:
     Type: String
     Default: "Z0608589Z32H3ZBSW3HW"
 
-  MtnFuzzAppDomain:
+  AppDomain:
     Type: String
     Default: "mtnfuzz"
 
-  MtnFuzzAuthDomain:
+  AuthDomain:
     Type: String
     Default: "mtnfuzzauth"
 
-  MtnFuzzApiDomain:
+  ApiDomain:
     Type: String
     Default: "mtnfuzzapi"
 
@@ -77,7 +81,7 @@ Resources:
         - email
         - profile
       CallbackURLs:
-        - !Sub "https://${MtnFuzzAppDomain}.${RootDomain}"
+        - !Sub "https://${AppDomain}.${RootDomain}"
       ExplicitAuthFlows:
         - ALLOW_REFRESH_TOKEN_AUTH
         - ALLOW_USER_PASSWORD_AUTH
@@ -90,7 +94,7 @@ Resources:
     Type: AWS::Cognito::UserPoolDomain
     Properties:
       UserPoolId: !Ref MtnFuzzUserPool
-      Domain: !Sub "${MtnFuzzAuthDomain}.${RootDomain}"
+      Domain: !Sub "${AuthDomain}.${RootDomain}"
       CustomDomainConfig:
         CertificateArn: !Sub "arn:aws:acm:us-east-1:${AwsAccountId}:certificate/${AcmCertificateId}"
 
@@ -141,7 +145,7 @@ Resources:
     Type: AWS::Serverless::Api
     Properties:
       Domain:
-        DomainName: !Sub "${MtnFuzzApiDomain}.${RootDomain}"
+        DomainName: !Sub "${ApiDomain}.${RootDomain}"
         CertificateArn: !Sub "arn:aws:acm:us-east-1:${AwsAccountId}:certificate/${AcmCertificateId}"
         EndpointConfiguration: EDGE
         Route53:
@@ -163,7 +167,7 @@ Resources:
           title: "MtnFuzzApi"
           version: "1.0"
         servers:
-          - url:  !Sub "https://${MtnFuzzApiDomain}.${RootDomain}"
+          - url:  !Sub "https://${ApiDomain}.${RootDomain}"
         paths:
           /:
             get:
@@ -262,7 +266,7 @@ Resources:
                 - MtnFuzzAuth: [ ]
               x-amazon-apigateway-integration:
                 httpMethod: "POST"
-                uri: "arn:aws:apigateway:us-west-2:lambda:path/2015-03-31/functions/arn:aws:lambda:us-west-2:822675929081:function:MtnFuzzPlansFn/invocations"
+                uri: !Sub "arn:aws:apigateway:${AwsDefaultRegion}:lambda:path/2015-03-31/functions/arn:aws:lambda:${AwsDefaultRegion}:${AwsAccountId}:function:MtnFuzzPlansFn/invocations"
                 responses:
                   default:
                     statusCode: "200"
@@ -287,7 +291,7 @@ Resources:
                 - MtnFuzzAuth: [ ]
               x-amazon-apigateway-integration:
                 httpMethod: "POST"
-                uri: "arn:aws:apigateway:us-west-2:lambda:path/2015-03-31/functions/arn:aws:lambda:us-west-2:822675929081:function:MtnFuzzPlansFn/invocations"
+                uri: !Sub "arn:aws:apigateway:${AwsDefaultRegion}:lambda:path/2015-03-31/functions/arn:aws:lambda:${AwsDefaultRegion}:${AwsAccountId}:function:MtnFuzzPlansFn/invocations"
                 responses:
                   default:
                     statusCode: "200"
@@ -342,7 +346,7 @@ Resources:
                 - MtnFuzzAuth: [ ]
               x-amazon-apigateway-integration:
                 httpMethod: "POST"
-                uri: "arn:aws:apigateway:us-west-2:lambda:path/2015-03-31/functions/arn:aws:lambda:us-west-2:822675929081:function:MtnFuzzPlansFn/invocations"
+                uri: !Sub "arn:aws:apigateway:${AwsDefaultRegion}:lambda:path/2015-03-31/functions/arn:aws:lambda:${AwsDefaultRegion}:${AwsAccountId}:function:MtnFuzzPlansFn/invocations"
                 responses:
                   default:
                     statusCode: "200"
@@ -404,7 +408,7 @@ Resources:
                 - exampleAuth: [ ]
               x-amazon-apigateway-integration:
                 httpMethod: "POST"
-                uri: "arn:aws:apigateway:us-west-2:lambda:path/2015-03-31/functions/arn:aws:lambda:us-west-2:822675929081:function:MtnFuzzPlansFn/invocations"
+                uri: !Sub "arn:aws:apigateway:${AwsDefaultRegion}:lambda:path/2015-03-31/functions/arn:aws:lambda:${AwsDefaultRegion}:${AwsAccountId}:function:MtnFuzzPlansFn/invocations"
                 responses:
                   default:
                     statusCode: "200"
@@ -438,7 +442,7 @@ Resources:
                 - exampleAuth: [ ]
               x-amazon-apigateway-integration:
                 httpMethod: "POST"
-                uri: "arn:aws:apigateway:us-west-2:lambda:path/2015-03-31/functions/arn:aws:lambda:us-west-2:822675929081:function:MtnFuzzPlansFn/invocations"
+                uri: !Sub "arn:aws:apigateway:${AwsDefaultRegion}:lambda:path/2015-03-31/functions/arn:aws:lambda:${AwsDefaultRegion}:${AwsAccountId}:function:MtnFuzzPlansFn/invocations"
                 responses:
                   default:
                     statusCode: "200"
@@ -472,7 +476,7 @@ Resources:
                 - MtnFuzzAuth: [ ]
               x-amazon-apigateway-integration:
                 httpMethod: "POST"
-                uri: "arn:aws:apigateway:us-west-2:lambda:path/2015-03-31/functions/arn:aws:lambda:us-west-2:822675929081:function:MtnFuzzPlansFn/invocations"
+                uri: !Sub "arn:aws:apigateway:${AwsDefaultRegion}:lambda:path/2015-03-31/functions/arn:aws:lambda:${AwsDefaultRegion}:${AwsAccountId}:function:MtnFuzzPlansFn/invocations"
                 responses:
                   default:
                     statusCode: "200"
@@ -537,7 +541,7 @@ Resources:
                 - MtnFuzzAuth: [ ]
               x-amazon-apigateway-integration:
                 httpMethod: "POST"
-                uri: "arn:aws:apigateway:us-west-2:lambda:path/2015-03-31/functions/arn:aws:lambda:us-west-2:822675929081:function:MtnFuzzRunsFn/invocations"
+                uri: !Sub "arn:aws:apigateway:${AwsDefaultRegion}:lambda:path/2015-03-31/functions/arn:aws:lambda:${AwsDefaultRegion}:${AwsAccountId}:function:MtnFuzzRunsFn/invocations"
                 responses:
                   default:
                     statusCode: "200"
@@ -562,7 +566,7 @@ Resources:
                 - MtnFuzzAuth: [ ]
               x-amazon-apigateway-integration:
                 httpMethod: "POST"
-                uri: "arn:aws:apigateway:us-west-2:lambda:path/2015-03-31/functions/arn:aws:lambda:us-west-2:822675929081:function:MtnFuzzRunsFn/invocations"
+                uri: !Sub "arn:aws:apigateway:${AwsDefaultRegion}:lambda:path/2015-03-31/functions/arn:aws:lambda:${AwsDefaultRegion}:${AwsAccountId}:function:MtnFuzzRunsFn/invocations"
                 responses:
                   default:
                     statusCode: "200"
@@ -624,7 +628,7 @@ Resources:
                 - MtnFuzzAuth: [ ]
               x-amazon-apigateway-integration:
                 httpMethod: "POST"
-                uri: "arn:aws:apigateway:us-west-2:lambda:path/2015-03-31/functions/arn:aws:lambda:us-west-2:822675929081:function:MtnFuzzRunsFn/invocations"
+                uri: !Sub "arn:aws:apigateway:${AwsDefaultRegion}:lambda:path/2015-03-31/functions/arn:aws:lambda:${AwsDefaultRegion}:${AwsAccountId}:function:MtnFuzzRunsFn/invocations"
                 responses:
                   default:
                     statusCode: "200"
@@ -860,7 +864,7 @@ Resources:
       DistributionConfig:
         Comment: 'Cloudfront distribution for client App'
         Aliases:
-          - !Sub "${MtnFuzzAppDomain}.${RootDomain}"
+          - !Sub "${AppDomain}.${RootDomain}"
         DefaultCacheBehavior:
           AllowedMethods:
             - HEAD
@@ -901,7 +905,7 @@ Resources:
     Properties:
       HostedZoneId: !Ref RootHostedZone
       RecordSets:
-        - Name:  !Sub "${MtnFuzzAppDomain}.${RootDomain}"
+        - Name:  !Sub "${AppDomain}.${RootDomain}"
           Type: A
           AliasTarget:
             HostedZoneId: !Ref CfHostedZone
@@ -912,7 +916,7 @@ Resources:
   MtnFuzzClientAppBucket:
     Type: AWS::S3::Bucket
     Properties:
-      BucketName: !Sub "${MtnFuzzAppDomain}.${RootDomain}"
+      BucketName: !Sub "${AppDomain}.${RootDomain}"
 
   MtnFuzzClientAppBucketPolicy:
     Type: AWS::S3::BucketPolicy
