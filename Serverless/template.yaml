@@ -203,7 +203,7 @@ Resources:
                       schema:
                         $ref: "#/components/schemas/Empty"
               security:
-                - exampleAuth: [ ]
+                - MtnFuzzAuth: [ ]
               x-amazon-apigateway-integration:
                 responses:
                   "5\\d{2}":
@@ -405,7 +405,7 @@ Resources:
                       schema:
                         $ref: "#/components/schemas/Empty"
               security:
-                - exampleAuth: [ ]
+                - MtnFuzzAuth: [ ]
               x-amazon-apigateway-integration:
                 httpMethod: "POST"
                 uri: !Sub "arn:aws:apigateway:${AwsDefaultRegion}:lambda:path/2015-03-31/functions/arn:aws:lambda:${AwsDefaultRegion}:${AwsAccountId}:function:MtnFuzzPlansFn/invocations"
@@ -439,7 +439,7 @@ Resources:
                       schema:
                         $ref: "#/components/schemas/Empty"
               security:
-                - exampleAuth: [ ]
+                - MtnFuzzAuth: [ ]
               x-amazon-apigateway-integration:
                 httpMethod: "POST"
                 uri: !Sub "arn:aws:apigateway:${AwsDefaultRegion}:lambda:path/2015-03-31/functions/arn:aws:lambda:${AwsDefaultRegion}:${AwsAccountId}:function:MtnFuzzPlansFn/invocations"
