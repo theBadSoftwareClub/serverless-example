@@ -11,7 +11,6 @@ import {
 import { BrowserRouter, Route, Switch } from 'react-router-dom';
 import Navigation from './components/navigation';
 import Home from './pages/home';
-import Items from './pages/items';
 import Mtns from './pages/mtns';
 Amplify.configure(aws_exports);
 

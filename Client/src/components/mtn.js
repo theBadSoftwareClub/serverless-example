@@ -16,6 +16,7 @@ import Alert from '@material-ui/lab/Alert';
 import FriendlyYaml from './friendlyyaml';
 import DeleteIcon from '@material-ui/icons/Delete';
 import EditIcon from '@material-ui/icons/Edit';
+import TerrainIcon from '@material-ui/icons/Terrain';
 const useStyles = makeStyles((app_theme) => ({
   pagetitle: {
     padding: app_theme.spacing(4),
@@ -64,6 +65,55 @@ const Mtn = ({ mtn, token, onChange,deleteMtn,updateMtn }) => {
                 .catch((err) => console.log(err));
         }
     };
+
+async function newRun(item) {
+
+    let url = 'runs?planId=' + item.planId
+
+    const resp = await fetch(url, {
+        method: 'POST',
+        headers: {
+            'Content-Disposition': 'filename=testName',
+            Authorization: `${token}`,
+        },
+        redirect: 'follow'
+    });
+
+    const res = await resp
+        .json()
+        .then((json) => {
+            //setIsLoading(true);
+            //setIsEmpty(false);
+        })
+        .catch((err) => console.log(err));
+
+    fetchRuns();
+};
+
+async function deleteRun(runId ) {
+
+    let url = 'runs/' + runId+'?planId='+item.planId
+
+    try {
+        await fetch(url, {
+            method: 'DELETE',
+            headers: {
+                Authorization: `${token}`,
+                Accept: 'application/json',
+                'Content-Type': 'application/json',
+            },
+            redirect: 'follow',
+        });
+
+    } catch (err) {
+        console.error(err)
+
+    } finally {
+        // a new call to fetch data will get the updated list from the server after it is submitted
+        //setIsLoading(true);
+        fetchRuns();
+    }
+};
 
   const handleDialogClose = () => {
         setDialogOpen(false);
@@ -212,6 +262,20 @@ const Mtn = ({ mtn, token, onChange,deleteMtn,updateMtn }) => {
                                     </IconButton>
                                 </Grid>
                             </Grid>
+                        </Grid>
+                         <Grid item>
+
+                            <Button
+                                variant="contained"
+                                color="primary"
+                                className={classes.button}
+                                startIcon={<TerrainIcon/>}
+                                onClick={() =>
+                                    newRun(item)}
+                            >
+                                Run!
+                            </Button>
+
                         </Grid>
                     </Grid>
 
