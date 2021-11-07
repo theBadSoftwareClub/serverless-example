@@ -1,6 +1,6 @@
 {
-  "short_name": "Example",
-  "name": "Example App Beta",
+  "short_name": "MtnFuzz",
+  "name": "Mtn Fuzz",
   "icons": [
     {
       "src": "favicon.ico",

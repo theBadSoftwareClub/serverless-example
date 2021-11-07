@@ -12,6 +12,7 @@ import { BrowserRouter, Route, Switch } from 'react-router-dom';
 import Navigation from './components/navigation';
 import Home from './pages/home';
 import Items from './pages/items';
+import Mtns from './pages/mtns';
 Amplify.configure(aws_exports);
 
 const displayfont = "'Londrina Shadow', 'sans-serif'";
@@ -22,6 +23,7 @@ const monospace = "'PT Mono', 'sans-serif'";
 // This is the highest tier of theme, styling here will cascade down through nested components, but more specific theme elements will be added downstream as well
 const app_theme = createTheme({
   spacing: 2,
+  toast: {backgroundColor: 'red'},
   typography: {
     primary: {
       fontFamily: opensans,
@@ -107,7 +109,7 @@ const App = () => {
         <Container>
           <Switch>
             <Route path="/" exact component={Home} />
-            <Route path="/mtns" component={Items} />
+            <Route path="/mtns" component={Mtns} />
           </Switch>
         </Container>
       </BrowserRouter>

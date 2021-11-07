@@ -35,6 +35,7 @@ const useStyles = makeStyles((theme) => ({
     flexGrow: 1,
 
   },
+    toast: {backgroundColor: 'red'},
     appBar: {
     transition: theme.transitions.create(['margin', 'width'], {
       easing: theme.transitions.easing.sharp,
@@ -199,7 +200,7 @@ const Navigation = () => {
               <MenuIcon />
             </IconButton>
             <Typography variant="h6" className={classes.title}>
-              Example Application
+              Mtn Fuzz
             </Typography>
             <>
             {authState === AuthState.SignedIn && user ? (
@@ -279,15 +280,15 @@ const Navigation = () => {
         <List>
             <ListItem
               button
-              key="items"
-              component={Link} to="/items"
+              key="mtns"
+              component={Link} to="/mtns"
               user={user}
               onClick={handleDrawerClose}
             >
                 <ListItemIcon>
                   <FlagIcon />
                 </ListItemIcon>
-                <ListItemText primary="items" />
+                <ListItemText primary="Mtn Plans" />
             </ListItem>
 
             <ListItem

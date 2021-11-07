@@ -763,7 +763,7 @@ Resources:
       LogGroupName: !Sub "/aws/lambda/${MtnFuzzPlansFn}"
       RetentionInDays: 30
 
-  MtnFuzzRunsLogGroup:
+    MtnFuzzRunsLogGroup:
     Type: AWS::Logs::LogGroup
     Properties:
       LogGroupName: !Sub "/aws/lambda/${MtnFuzzRunsFn}"
@@ -831,10 +831,10 @@ Resources:
               - dynamodb:GetRecords
               - dynamodb:DescribeTableReplicaAutoScaling
             Resource:
-              - "arn:aws:dynamodb:us-west-2:822675929081:table/plans"
-              - "arn:aws:dynamodb:*:822675929081:table/plans/stream/*"
-              - "arn:aws:dynamodb:us-west-2:822675929081:table/runs"
-              - "arn:aws:dynamodb:*:822675929081:table/runs/stream/*"
+              - "arn:aws:dynamodb:us-west-2:822675929081:table/mtnfuzzplans"
+              - "arn:aws:dynamodb:*:822675929081:table/mtnfuzzplans/stream/*"
+              - "arn:aws:dynamodb:us-west-2:822675929081:table/mtnfuzzruns"
+              - "arn:aws:dynamodb:*:822675929081:table/mtnfuzzruns/stream/*"
       Roles:
         - !Ref MtnFuzzPlansRole
 
