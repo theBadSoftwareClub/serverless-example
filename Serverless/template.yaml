@@ -681,7 +681,7 @@ Resources:
       MemorySize: 512
       Timeout: 10
       Layers:
-        - arn:aws:lambda:us-west-2:822675929081:layer:dependencies:3
+        - !Sub "arn:aws:lambda:${AwsDefaultRegion}:${AwsAccountId}:layer:mtnDependencies:2"
       Events:
         PlansCreatedByEvent:
           Type: Api
