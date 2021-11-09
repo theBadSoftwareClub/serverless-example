@@ -1,0 +1,8 @@
+{
+  "httpMethod": "POST",
+  "requestContext": {"authorizer": {"claims": {"sub": "f6bd953a-2746-478e-b5c3-01816eb03a9e"}}},
+  "queryStringParameters": {
+    "planId":"bbc9aa43-f711-4cb2-9096-26eff2b66101",
+    "dry": false
+  }
+}

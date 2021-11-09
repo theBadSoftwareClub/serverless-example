@@ -681,7 +681,7 @@ Resources:
       MemorySize: 512
       Timeout: 10
       Layers:
-        - !Sub "arn:aws:lambda:${AwsDefaultRegion}:${AwsAccountId}:layer:mtnDependencies:2"
+        - "arn:aws:lambda:us-west-2:552188055668:layer:geolambda-python:3"
       Events:
         PlansCreatedByEvent:
           Type: Api
@@ -732,7 +732,7 @@ Resources:
       MemorySize: 512
       Timeout: 10
       Layers:
-        - arn:aws:lambda:us-west-2:822675929081:layer:dependencies:3
+        - "arn:aws:lambda:us-west-2:552188055668:layer:geolambda-python:3"
       Events:
         NewRunEvent:
           Type: Api

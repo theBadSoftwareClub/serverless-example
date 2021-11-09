@@ -57,7 +57,7 @@ const Mtns = () => {
                     }
 
 
-                    console.log('scan results: ', json.Mtns)
+                    // console.log('scan results: ', json.Mtns)
                     setIsLoading(false);
                 })
                 .catch((err) => console.log(err));
