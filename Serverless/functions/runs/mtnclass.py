@@ -214,21 +214,24 @@ class Mtn:
         # a distinction between 'left' and 'right' edges is to keep straight what direction angles need to change in
         # to make a hexagon
 
+        # this is the first use of default_el_span
+        # which is the approximate distance each tile should change from start to end
+        # so if we are stubbing in an el here for the first lef of a route, it would be an approximate 1/3 of that total
         new_site_a['left_edges'] = [
             {'start_point': {'location': primary_vector['start_point'], 'elevation': primary_vector['start_el']},
-             'end_point': {'location': new_point_b, 'elevation': primary_vector['start_el'] - self.default_el_span}}]
+             'end_point': {'location': new_point_b, 'elevation': primary_vector['start_el'] - (self.default_el_span / 3)}}]
 
         new_site_a['right_edges'] = [
             {'start_point': {'location': primary_vector['start_point'], 'elevation': primary_vector['start_el']},
-             'end_point': {'location': new_point_a, 'elevation': primary_vector['start_el'] - self.default_el_span}}]
+             'end_point': {'location': new_point_a, 'elevation': primary_vector['start_el'] - (self.default_el_span / 3)}}]
 
         new_site_b['left_edges'] = [
             {'start_point': {'location': primary_vector['start_point'], 'elevation': primary_vector['start_el']},
-             'end_point': {'location': new_point_a, 'elevation': primary_vector['start_el'] - self.default_el_span}}]
+             'end_point': {'location': new_point_a, 'elevation': primary_vector['start_el'] - (self.default_el_span / 3)}}]
 
         new_site_b['right_edges'] = [
             {'start_point': {'location': primary_vector['start_point'], 'elevation': primary_vector['start_el']},
-             'end_point': {'location': new_point_c, 'elevation': primary_vector['start_el'] - self.default_el_span}}]
+             'end_point': {'location': new_point_c, 'elevation': primary_vector['start_el'] - (self.default_el_span / 3)}}]
 
         self.sites.append(new_site_a)
         self.sites.append(new_site_b)
@@ -269,7 +272,7 @@ class Mtn:
                 self.add_new_sites(new_tile)
 
                 # early termination for development
-                if len(self.tiles) == 5:
+                if len(self.tiles) == 6:
                     return
 
     # these functions are references of the tile dict. the tile dict should always be the first version of truth,
@@ -297,6 +300,7 @@ class Mtn:
         new_tile['right_route']['edges'] = site['right_edges']
 
         print('check els')
+
         # there could be a 3-sided site that would lead to a larger top section?
         top_section_size = len(new_tile['left_route']['edges']) + len(new_tile['right_route']['edges'])
         bottom_section_size = 6 - top_section_size
@@ -470,7 +474,7 @@ class Mtn:
                 left_tile_ref = first_tile_ref
                 right_tile_ref = second_tile_ref
 
-            # one last check before making the site is to see if this is in fact already part of an existing site
+            # check before making the site is to see if this is in fact already part of an existing site
             for site in self.sites:
                 if site['right_edges'][0]['end_point']['location'] == ref_point:
                     site['right_edges'].append({'start_point': {'location': ref_point, 'elevation': el_from_tile(right_tile_ref, ref_point)},
@@ -498,6 +502,16 @@ class Mtn:
             new_site['right_edges'] = [
                 {'start_point': {'location': ref_point, 'elevation': new_site['elevation']},
                  'end_point': {'location': right_tile_end, 'elevation': el_from_tile(right_tile_ref, right_tile_end)}}]
+
+            if new_site['right_edges'][-1]['end_point']['elevation'] > new_site['elevation']:
+                print('right edge slanting, need to shift this site')
+                # ... or just not use it ? eventually a tile will be added on the other side and I will finally be able ot get a 'three sided site'
+                # without having to do any odd things to ' hang a site' out in the sketch in an awkward way
+                return ref_point
+
+            if new_site['left_edges'][-1]['end_point']['elevation'] > new_site['elevation']:
+                print('left edge slanting, need to shift this site')
+                return ref_point
 
             self.sites.append(new_site)
 

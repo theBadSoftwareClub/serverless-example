@@ -22,6 +22,8 @@ import DeleteIcon from '@material-ui/icons/Delete';
 import EditIcon from '@material-ui/icons/Edit';
 import TerrainIcon from '@material-ui/icons/Terrain';
 import Run from './run';
+import { DateTime } from 'luxon';
+
 const useStyles = makeStyles((app_theme) => ({
     pagetitle: {
         padding: app_theme.spacing(4),
@@ -85,8 +87,13 @@ const Mtn = ({mtn, token, onChange, deleteMtn, updateMtn}) => {
 
         const json = await resp.json()
             .then((json) => {
-                console.log(json)
-                setRuns(json);
+                let runlist = json
+                runlist = runlist.sort((a, b) => new Date(b.dateModified) - new Date(a.dateModified))
+                console.log(runlist)
+                runlist.forEach(function (run) { run.dateModified = DateTime.fromHTTP(run.dateModified).setZone("America/Los_Angeles").toLocaleString(DateTime.DATETIME_MED) })
+
+                console.log(runlist)
+                setRuns(runlist);
                 setShowRuns(true);
             });
 
@@ -333,7 +340,8 @@ const Mtn = ({mtn, token, onChange, deleteMtn, updateMtn}) => {
                                                 align="center"
                                             >
 
-                                                <Typography variant="h3">{item.runId}</Typography>
+                                                <Typography variant="h3">{item.runId}</Typography   >
+                                                <Typography variant="h3" align = "right">{item.dateModified}</Typography>
                                             </AccordionSummary>
 
                                             <AccordionDetails>

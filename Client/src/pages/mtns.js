@@ -49,8 +49,10 @@ const Mtns = () => {
                 .json()
                 .then((json) => {
                     // work here with the json response object
+
                     if (json.Items.length > 0) {
-                        setMtns(json.Items);
+                        // console.log(json.Items)
+                        setMtns(json.Items.sort((a, b) => b.dateModified - a.dateModified));
                         setIsEmpty(false)
                     } else {
                         setIsEmpty(true)

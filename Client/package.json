@@ -29,7 +29,8 @@
     "react-dom": "latest",
     "react-router-dom": "5.2.0",
     "react-scripts": "latest",
-    "json-to-pretty-yaml": "latest"
+    "json-to-pretty-yaml": "latest",
+    "luxon": "2.1.1"
   },
   "scripts": {
     "start": "react-scripts start",
