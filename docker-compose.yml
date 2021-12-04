@@ -12,8 +12,8 @@ services:
       REACT_APP_API_DOMAIN: 'mtnfuzzapi'
       REACT_APP_AUTH_DOMAIN: 'mtnfuzzauth'
       REACT_APP_AWS_REGION: 'us-west-2'
-      REACT_APP_AWS_USERPOOLID: 'frOxAogmV'
-      REACT_APP_AWS_USERPOOLCLIENTID: '7qpr7i4fe7l7t7aishfq1bagrc'
+      REACT_APP_AWS_USERPOOLID: 'QKNfXZYac'
+      REACT_APP_AWS_USERPOOLCLIENTID: '6gfj7fqv5gk4odblpq204vjsmm'
     ports:
       - 80:3000
     volumes:
@@ -32,8 +32,8 @@ services:
       REACT_APP_API_DOMAIN: 'mtnfuzzapi'
       REACT_APP_AUTH_DOMAIN: 'mtnfuzzauth'
       REACT_APP_AWS_REGION: 'us-west-2'
-      REACT_APP_AWS_USERPOOLID: 'frOxAogmV'
-      REACT_APP_AWS_USERPOOLCLIENTID: '7qpr7i4fe7l7t7aishfq1bagrc'
+      REACT_APP_AWS_USERPOOLID: 'QKNfXZYac'
+      REACT_APP_AWS_USERPOOLCLIENTID: '6gfj7fqv5gk4odblpq204vjsmm'
     volumes:
       - ./Client/src:/usr/src/app/src
       - ./Client/public:/usr/src/app/public

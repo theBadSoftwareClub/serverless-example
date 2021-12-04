@@ -756,14 +756,14 @@ Resources:
             RestApiId:
               Ref: MtnFuzzApi
 
-  # ... with a log-group for server-side logs
+  # ... with log-groups for server-side logs
   MtnFuzzPlansLogGroup:
     Type: AWS::Logs::LogGroup
     Properties:
       LogGroupName: !Sub "/aws/lambda/${MtnFuzzPlansFn}"
       RetentionInDays: 30
 
-    MtnFuzzRunsLogGroup:
+  MtnFuzzRunsLogGroup:
     Type: AWS::Logs::LogGroup
     Properties:
       LogGroupName: !Sub "/aws/lambda/${MtnFuzzRunsFn}"
@@ -876,6 +876,11 @@ Resources:
           TargetOriginId: mtnfuzz-client-app
           ViewerProtocolPolicy: redirect-to-https
         DefaultRootObject: index.html
+        CustomErrorResponses:
+          - ErrorCode: 400
+            ResponsePagePath: "/index.html"
+            ResponseCode: '200'
+            ErrorCachingMinTTL: 10
         Enabled: true
         HttpVersion: http2
         Logging:
