@@ -134,6 +134,10 @@ fetch("https://mtnapi.thebadsoftwareclub.net/runs/23b68c8b-ff33-4523-b791-b77e0c
           //setRuns(json.runs.Items);
           //setShowRuns(true);
         });
+
+        resp.json()
+            .catch(console.error)
+            .catch(console.log)
   }
   //handlers
   const handleSliderChange = (event, newValue) => {

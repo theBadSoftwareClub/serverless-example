@@ -96,6 +96,9 @@ const Mtn = ({mtn, token, onChange, deleteMtn, updateMtn}) => {
                 setRuns(runlist);
                 setShowRuns(true);
             });
+            resp.json()
+            .catch(console.error)
+            .catch(console.log)
 
     };
 

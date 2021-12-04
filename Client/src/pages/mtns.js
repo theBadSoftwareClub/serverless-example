@@ -164,6 +164,9 @@ const Mtns = () => {
                 setToken(authuser.signInUserSession.idToken.jwtToken)
                 fetchMtns()
             })
+        Auth.currentAuthenticatedUser()
+            .catch(console.error)
+            .catch(console.log)
 
     }, [token, isLoading]);
 
