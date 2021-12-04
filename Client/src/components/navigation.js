@@ -120,8 +120,8 @@ const Navigation = () => {
 
       if ((user !== undefined ) && (user !== null )) {
 
-          let url = encodeURI(`${process.env.REACT_APP_API_URL}/`)
-          let token = user.signInUserSession.idToken.jwtToken
+          let url = encodeURI(`https://${process.env.REACT_APP_API_DOMAIN}.${process.env.REACT_APP_ROOT_DOMAIN}/`)
+
           console.log('testing server: ', url)
           // make the the request with fetch
           const response = await fetch(url, {

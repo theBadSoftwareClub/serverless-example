@@ -24,15 +24,15 @@ def lambda_handler(event, context):
     }
 
     # check any authorization stuff not handled by the authorizer
-    if "authorizer" in event["requestContext"]:
-        userid = event["requestContext"]["authorizer"]["claims"]["sub"]
-    else:
-        # print(event['requestContext'])
-        response["statusCode"] = 401
-        response["body"] = json.dumps(
-            {"message": "No Authorization claims sent with request"}
-        )
-        return response
+    # if "authorizer" in event["requestContext"]:
+    #     userid = event["requestContext"]["authorizer"]["claims"]["sub"]
+    # else:
+    #     # print(event['requestContext'])
+    #     response["statusCode"] = 401
+    #     response["body"] = json.dumps(
+    #         {"message": "No Authorization claims sent with request"}
+    #     )
+    #     return response
 
     if event["httpMethod"] == "GET":
 

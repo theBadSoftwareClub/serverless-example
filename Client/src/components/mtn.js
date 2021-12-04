@@ -108,8 +108,7 @@ const Mtn = ({mtn, token, onChange, deleteMtn, updateMtn}) => {
         const resp = await fetch(url, {
             method: 'POST',
             headers: {
-                'Content-Disposition': 'filename=testName',
-                Authorization: `${token}`,
+                Authorization: `${token}`
             },
             redirect: 'follow'
         });

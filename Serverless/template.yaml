@@ -881,6 +881,10 @@ Resources:
             ResponsePagePath: "/index.html"
             ResponseCode: '200'
             ErrorCachingMinTTL: 10
+          - ErrorCode: 403
+              ResponsePagePath: "/index.html"
+              ResponseCode: '200'
+              ErrorCachingMinTTL: 10
         Enabled: true
         HttpVersion: http2
         Logging:
