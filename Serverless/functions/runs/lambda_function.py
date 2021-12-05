@@ -120,7 +120,7 @@ def lambda_handler(event, context):
             # delete a run
             # get the plan to post to the mtn function
             s3_response = s3.delete_object(
-                Bucket=data_store_name, Key=dataStoreRunPrefix + runId
+                Bucket=data_store_name, Key=run_prefix + runId
             )
 
             # item = json.loads(json.dumps({"runId": run_id, "PlanId": planId}))

@@ -2,7 +2,7 @@
   "httpMethod": "POST",
   "requestContext": {"authorizer": {"claims": {"sub": "f6bd953a-2746-478e-b5c3-01816eb03a9e"}}},
   "queryStringParameters": {
-    "planId":"bbc9aa43-f711-4cb2-9096-26eff2b66101",
+    "planId":"ba284c23-6e4e-4e6e-975e-91250df23ed5",
     "dry": false
   }
 }

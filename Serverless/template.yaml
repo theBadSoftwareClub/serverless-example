@@ -167,7 +167,7 @@ Resources:
           title: "MtnFuzzApi"
           version: "1.0"
         servers:
-          - url:  !Sub "https://${ApiDomain}.${RootDomain}"
+          - url: !Sub "https://${ApiDomain}.${RootDomain}"
         paths:
           /:
             get:
@@ -914,7 +914,7 @@ Resources:
     Properties:
       HostedZoneId: !Ref RootHostedZone
       RecordSets:
-        - Name:  !Sub "${AppDomain}.${RootDomain}"
+        - Name: !Sub "${AppDomain}.${RootDomain}"
           Type: A
           AliasTarget:
             HostedZoneId: !Ref CfHostedZone
