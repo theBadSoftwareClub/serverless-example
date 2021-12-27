@@ -959,9 +959,8 @@ def bow_line_angle(origin, anchor_a, anchor_b):
     return angle_of(origin, bow_target_point)
 
 
-def plot(
-    pt, dis, ang
-):  # returns a new point given a starting point, a distance, and an arc (direction)
+def plot(pt, dis, ang):
+    # returns a new point given a starting point, a distance, and an arc (direction)
     theta_rad = radians(ang)
     # print('degrees: ', ang, 'radians: ', theta_rad)
     result = round(pt[0] + dis * cos(theta_rad)), round(pt[1] + dis * sin(theta_rad))
