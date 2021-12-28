@@ -1,0 +1,5 @@
+/Client/build/
+/Serverless/.aws-sam/build/
+/Serverless/.aws-sam/build.toml
+/Serverless/samconfig.toml
+/node_modules/
