@@ -20,9 +20,7 @@ logger.setLevel(logging.INFO)
 pp = pprint.PrettyPrinter(indent=4)
 
 
-# reference functions that work directly with a tile instead of referencing self are outside  the class, even though
-# they
-# might be specific to that class
+# reference functions that work directly with a tile instead of referencing self are outside  the class, even though they might be specific to that class
 
 
 def el_from_tile(tile, point):
@@ -415,9 +413,9 @@ class Mtn:
                 n = len(tile_sequence["sequence"])
 
             for i in range(n):
-
                 if "sequence" in tile_sequence:
                     tile_type = tile_sequence["sequence"][i]
+
                 elif "types" in tile_sequence:
                     tile_type = choice(
                         tile_sequence["types"], 1, tile_sequence["weights"]
