@@ -41,7 +41,7 @@ class Mtn:
     def __init__(self, document):
 
         self.inputs = document
-        # this demo sketch has some prescribed properties to be exewcuted in a semi-dynamic order, but maybe these
+        # this demo sketch has some prescribed properties to be executed in a semi-dynamic order, but maybe these
         # will need to be overridden by their local situation?
 
         self.tileTypes = [
@@ -337,7 +337,7 @@ class Mtn:
         # to make a hexagon
 
         # this is the first use of default_el_span
-        # which is the approximate distance each tile should change from start to end
+        # which is the initial approximate distance each tile should change from start to end
         # so if we are stubbing in an el here for the first lef of a route, it would be an approximate 1/3 of that total
         new_site_a["left_edges"] = [
             {
@@ -398,6 +398,7 @@ class Mtn:
         self.sites.append(new_site_a)
         self.sites.append(new_site_b)
 
+        print("ready to start iterating through phases ... ")
         for phase in self.tilePlan:
             # print('db')
 
@@ -406,13 +407,16 @@ class Mtn:
             ][0]
             print("starting phase: ", phase["phase"])
 
-            # the number of iterations in the phase will come
+            # the number of iterations in the phase can be a parameter with the phase
+            # or the tile sequence, might have a fixed number of tiles that are always needed for that sequence
+
             if "iterations" in phase:
                 n = phase["iterations"]
             elif "sequence" in tile_sequence:
                 n = len(tile_sequence["sequence"])
 
             for i in range(n):
+                # the tile type might be specified by the sequence, or chosen from a list of options in a 'types' array
                 if "sequence" in tile_sequence:
                     tile_type = tile_sequence["sequence"][i]
 
@@ -497,6 +501,7 @@ class Mtn:
             new_tile["start_point"]["location"]
         ).distance(base_line_center)
 
+        # is default span /2 a minimum span? is there something better for a minimum span?
         if (self.default_span / 2) > alternate_top_section_span:
             center_length = self.default_span / 2
         else:
@@ -898,7 +903,7 @@ class Mtn:
         return new_edge_a, new_edge_b
 
     def apply_sbn(self, angle, length, section_size, section, tile_sequence):
-
+        # stretch, bend, annd noise are attiributes that
         if tile_sequence["bend"]["amount"] > 0.00 and section == "bottom":
             print("gotta bend")
             # bend means including an angle to the center line

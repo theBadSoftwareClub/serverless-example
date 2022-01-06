@@ -79,7 +79,6 @@ def lambda_handler(event, context):
 
         response["headers"]["Access-Control-Allow-Methods"] = "POST"
 
-        print("new Run")
         if "planId" in event["queryStringParameters"]:
             planId = event["queryStringParameters"]["planId"]
             s3_response = s3.get_object(
