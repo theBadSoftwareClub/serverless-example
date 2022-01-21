@@ -106,7 +106,7 @@ Resources:
     Type: AWS::S3::Bucket
     Properties:
       BucketName: mtnfuzz-data-store
-      BlockPublicAcls: True
+      IgnorePublicAcls: True
 
   # DynamoDB Tables are for key-value data
   MtnFuzzPlansTable:
@@ -927,7 +927,7 @@ Resources:
     Type: AWS::S3::Bucket
     Properties:
       BucketName: !Sub "${AppDomain}.${RootDomain}"
-      BlockPublicAcls: True
+      IgnorePublicAcls: True
 
   MtnFuzzClientAppBucketPolicy:
     Type: AWS::S3::BucketPolicy
