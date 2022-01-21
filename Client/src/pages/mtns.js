@@ -156,7 +156,8 @@ const Mtns = () => {
   }
 
   useEffect(() => {
-    Auth.currentAuthenticatedUser().then((authuser) => {
+    Auth.currentAuthenticatedUser()
+      .then((authuser) => {
       setToken(authuser.signInUserSession.idToken.jwtToken);
       fetchMtns();
     });

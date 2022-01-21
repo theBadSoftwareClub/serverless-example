@@ -85,7 +85,7 @@ const Mtn = ({mtn, token, onChange, deleteMtn, updateMtn}) => {
             },
         });
 
-        const json = await resp.json()
+       // const json = await resp.json()
             .then((json) => {
                 let runlist = json
                 runlist = runlist.sort((a, b) => new Date(b.dateModified) - new Date(a.dateModified))

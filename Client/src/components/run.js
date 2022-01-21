@@ -97,7 +97,7 @@ fetch("https://mtnapi.thebadsoftwareclub.net/runs/23b68c8b-ff33-4523-b791-b77e0c
       },
     });
 
-    const json = await resp.json()
+  //  const json = await resp.json()
         .then((json) => {
           const steps = JSON.parse(JSON.stringify(json))
           let perm_segs = []
