@@ -1,4 +1,4 @@
-FROM node:current-slim
+FROM node:17.4-slim
 RUN mkdir -p /usr/src/app
 WORKDIR /usr/src/app
 VOLUME /usr/src/app/src
