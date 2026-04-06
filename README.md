@@ -1,5 +1,6 @@
 # serverless-example
 
+Make A Change 
 Leveraging AWS to host a simple, scalable web application.
 
 Client App is a SPA built with React, it is hosted and ditributed by AWS CloudFront CDN
